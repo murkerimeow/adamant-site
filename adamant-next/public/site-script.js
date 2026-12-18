@@ -2813,3 +2813,20 @@
 
   initCookieConsent();
 })();
+
+
+/* TEMPORARY: lead capture disabled - phone buttons just dial. */
+(() => {
+  document.addEventListener(
+    "click",
+    (event) => {
+      const trigger = event.target instanceof Element ? event.target.closest(".js-open-callback") : null;
+      if (!trigger) return;
+      event.preventDefault();
+      event.stopImmediatePropagation();
+      const match = (trigger.textContent || "").match(/\+?\d[\d\s()\-]{8,}\d/) || (trigger.getAttribute("aria-label") || "").match(/\+?\d[\d\s()\-]{8,}\d/);
+      if (match) window.location.href = "tel:" + match[0].replace(/[^\d+]/g, "");
+    },
+    true,
+  );
+})();

@@ -32971,3 +32971,24 @@ body:has(.contacts-page),
 .page.inner-page.blog-page > .blog-articles-section {
   margin-top: var(--inner-page-section-gap) !important;
 }
+
+
+/* TEMPORARY: lead capture disabled site-wide (requests, callbacks, chat). Remove this block to re-enable. */
+.modal,
+.site-chat-button,
+.site-chat,
+.js-open-estimate,
+.js-open-message,
+.vacancy-card__button,
+form.contact-form,
+.product-consult-form,
+.home-plot-lead,
+.product-plot-lead,
+.services-redesign__consult,
+.service-detail__cta,
+.contact-redesign__message,
+.mortgage-product-consult,
+.about-redesign__cta--career,
+.portfolio-detail__consult {
+  display: none !important;
+}

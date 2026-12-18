@@ -130,6 +130,16 @@ export function proxy(request: NextRequest) {
   const pathname = nextUrl.pathname.toLowerCase();
   const normalizedPathname =
     pathname.length > 1 && pathname.endsWith("/") ? pathname.slice(0, -1) : pathname;
+  // TEMPORARY: lead capture disabled. Remove this block to re-enable.
+  const blockedLeadPaths = ["/api/request-with-photos", "/api/chat/send"];
+  if (
+    request.method === "POST" &&
+    (blockedLeadPaths.includes(normalizedPathname) ||
+      (normalizedPathname === "/api/requests" && !request.cookies.has("payload-token")))
+  ) {
+    return NextResponse.json({ error: "Приём заявок временно отключён" }, { status: 503 });
+  }
+
   const hostname =
     request.headers.get("host")?.split(":")[0].toLowerCase() ||
     nextUrl.hostname.toLowerCase();
