@@ -15,11 +15,6 @@ export const socialLinks: Array<{
     href: "https://max.ru/join/5IZHwoGqh8laOBvd3atPM0OKvMjmQSwytpyKBs1cQ8c",
   },
   {
-    key: "instagram",
-    label: "Instagram @adamantushka",
-    href: "https://www.instagram.com/adamantushka/",
-  },
-  {
     key: "tiktok",
     label: "TikTok @adamantushka",
     href: "https://www.tiktok.com/@adamantushka",
