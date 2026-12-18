@@ -130,6 +130,14 @@ export function proxy(request: NextRequest) {
   const pathname = nextUrl.pathname.toLowerCase();
   const normalizedPathname =
     pathname.length > 1 && pathname.endsWith("/") ? pathname.slice(0, -1) : pathname;
+  // TEMPORARY: client account login disabled. Remove this block to re-enable.
+  if (normalizedPathname === "/client" || normalizedPathname.startsWith("/client/")) {
+    return NextResponse.redirect(new URL("/", request.url), 307);
+  }
+  if (normalizedPathname === "/api/client-login") {
+    return NextResponse.json({ error: "Вход в личный кабинет временно отключён" }, { status: 503 });
+  }
+
   // TEMPORARY: lead capture disabled. Remove this block to re-enable.
   const blockedLeadPaths = ["/api/request-with-photos", "/api/chat/send"];
   if (

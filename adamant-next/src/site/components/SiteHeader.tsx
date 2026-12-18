@@ -174,14 +174,6 @@ export async function SiteHeader({ active, phone }: SiteHeaderProps) {
         })}
 
         <div className="nav__mobile-contact" aria-label="Контакты">
-          <a className="nav__mobile-cabinet" href="/client/login">
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <circle cx="12" cy="12" r="9" />
-              <path d="M12 12a3.1 3.1 0 1 0 0-6.2 3.1 3.1 0 0 0 0 6.2Z" />
-              <path d="M6.8 18.1a5.6 5.6 0 0 1 10.4 0" />
-            </svg>
-            <span>Личный кабинет</span>
-          </a>
           <button className="nav__mobile-phone js-open-callback" type="button">
             {phone}
           </button>
@@ -219,13 +211,6 @@ export async function SiteHeader({ active, phone }: SiteHeaderProps) {
       <button className="phone js-open-callback" type="button" aria-label={`Заказать обратный звонок по номеру ${phone}`}>
         {phone}
       </button>
-      <a className="cabinet-link" href="/client/login" aria-label="Личный кабинет" title="Личный кабинет">
-        <svg viewBox="0 0 24 24" aria-hidden="true">
-          <circle cx="12" cy="12" r="9" />
-          <path d="M12 12a3.1 3.1 0 1 0 0-6.2 3.1 3.1 0 0 0 0 6.2Z" />
-          <path d="M6.8 18.1a5.6 5.6 0 0 1 10.4 0" />
-        </svg>
-      </a>
       <button
         className="mobile-menu-toggle"
         type="button"
