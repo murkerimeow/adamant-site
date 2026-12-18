@@ -11,6 +11,7 @@ import {
   getMediaAlt,
   getMediaUrl,
   getSiteSettings,
+  getPhoneHref,
   splitParagraphs,
 } from "@/site/cms";
 import { ProductGallery } from "@/site/components/ProductGallery";
@@ -396,13 +397,9 @@ export default async function CatalogItemPage({
             </div>
 
             <div className="product-hero-info__actions">
-              <button
-                className="product-hero-info__button js-open-estimate"
-                type="button"
-                data-estimate-service={item.title}
-              >
+              <a className="product-hero-info__button" href={getPhoneHref(siteSettings.phonePrimary)}>
                 Хочу такой дом
-              </button>
+              </a>
               <Link className="product-hero-info__mortgage" href="/mortgage#mortgage-calculator">
                 Рассчитать ипотеку
               </Link>

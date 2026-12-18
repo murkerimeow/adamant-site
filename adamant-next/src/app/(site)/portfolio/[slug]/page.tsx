@@ -9,6 +9,7 @@ import {
   getCatalogCoverMedia,
   getPortfolioItemBySlug,
   getSiteSettings,
+  getPhoneHref,
   splitParagraphs,
 } from "@/site/cms";
 import {
@@ -166,9 +167,9 @@ export default async function PortfolioDetailPage({ params }: PortfolioDetailPag
             <h1 id="portfolio-detail-title">{item.title}</h1>
             {item.location ? <span className="portfolio-detail__location">● {item.location}</span> : null}
             <p>{item.summary}</p>
-            <button className="js-open-estimate" type="button" data-estimate-service={item.title}>
+            <a className="portfolio-detail__call" href={getPhoneHref(siteSettings.phonePrimary)}>
               Хочу такой же дом
-            </button>
+            </a>
           </div>
 
           <dl className="portfolio-detail__metrics">

@@ -25409,7 +25409,8 @@ body:has(.product-page--catalog),
   line-height: 1.35;
 }
 
-.portfolio-detail--object .portfolio-detail__object-copy button {
+.portfolio-detail--object .portfolio-detail__object-copy button,
+.portfolio-detail--object .portfolio-detail__object-copy .portfolio-detail__call {
   display: inline-flex;
   min-width: 190px;
   min-height: 48px;
@@ -25613,7 +25614,8 @@ body:has(.product-page--catalog),
     font-size: 14px;
   }
 
-  .portfolio-detail--object .portfolio-detail__object-copy button {
+  .portfolio-detail--object .portfolio-detail__object-copy button,
+.portfolio-detail--object .portfolio-detail__object-copy .portfolio-detail__call {
     width: 100%;
     min-height: 50px;
   }
@@ -32991,4 +32993,9 @@ form.contact-form,
 .about-redesign__cta--career,
 .portfolio-detail__consult {
   display: none !important;
+}
+
+.product-hero-info__button,
+.portfolio-detail__call {
+  text-decoration: none;
 }
